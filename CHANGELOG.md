@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.1.27
+
+- chore(deps): bump extension-kit to v1.13.1 and discovery-kit SDK to v1.5.1
+- chore(deps): bump github.com/alicebob/miniredis/v2 from 2.40.0 to 2.41.0
+- chore(deps): bump github.com/redis/go-redis/v9 from 9.23.0 to 9.24.1
+- chore(deps): update action_kit_sdk to v1.4.3 and discovery_kit_sdk to v1.5.2
+- chore(deps): update discovery_kit_sdk to v1.5.3
+- chore(deps): update discovery_kit_sdk to v1.6.0
+- chore: stop passing the unused token to ghcr-cleanup (#73)
+
 ## v1.1.26
 
 - chore(deps): bump github.com/KimMachineGun/automemlimit
