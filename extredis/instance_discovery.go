@@ -48,7 +48,7 @@ func (d *redisInstanceDiscovery) DescribeTarget() discovery_kit_api.TargetDescri
 	return discovery_kit_api.TargetDescription{
 		Id:       TargetTypeInstance,
 		Label:    discovery_kit_api.PluralLabel{One: "Redis instance", Other: "Redis instances"},
-		Category: new("data store"),
+		Category: new("Data store"),
 		Version:  extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:     new(redisIcon),
 		Table: discovery_kit_api.Table{

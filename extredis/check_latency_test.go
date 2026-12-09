@@ -26,7 +26,7 @@ func TestLatencyCheck_Describe(t *testing.T) {
 
 	// Then
 	assert.Equal(t, "com.steadybit.extension_redis.instance.check-latency", desc.Id)
-	assert.Equal(t, "Latency Check", desc.Label)
+	assert.Equal(t, "Latency check", desc.Label)
 	assert.Contains(t, desc.Description, "Monitors Redis response latency")
 	assert.Equal(t, TargetTypeInstance, desc.TargetSelection.TargetType)
 	assert.Equal(t, action_kit_api.Check, desc.Kind)
@@ -135,7 +135,7 @@ func TestLatencyCheck_Describe_WidgetConfiguration(t *testing.T) {
 	lineChart, ok := widgets[0].(action_kit_api.LineChartWidget)
 	require.True(t, ok, "expected LineChartWidget")
 
-	assert.Equal(t, "Redis Latency", lineChart.Title)
+	assert.Equal(t, "Redis latency", lineChart.Title)
 	assert.Equal(t, action_kit_api.ComSteadybitWidgetLineChart, lineChart.Type)
 	assert.Equal(t, "redis_latency_ms", lineChart.Identity.MetricName)
 	assert.Equal(t, "redis.host", lineChart.Identity.From)
@@ -145,8 +145,8 @@ func TestLatencyCheck_Describe_WidgetConfiguration(t *testing.T) {
 	require.NotNil(t, lineChart.Grouping.ShowSummary)
 	assert.True(t, *lineChart.Grouping.ShowSummary)
 	require.Len(t, lineChart.Grouping.Groups, 2)
-	assert.Equal(t, "Under Threshold", lineChart.Grouping.Groups[0].Title)
-	assert.Equal(t, "Threshold Violated", lineChart.Grouping.Groups[1].Title)
+	assert.Equal(t, "Under threshold", lineChart.Grouping.Groups[0].Title)
+	assert.Equal(t, "Threshold violated", lineChart.Grouping.Groups[1].Title)
 }
 
 func TestLatencyCheck_Start(t *testing.T) {

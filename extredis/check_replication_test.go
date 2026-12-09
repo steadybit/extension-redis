@@ -26,7 +26,7 @@ func TestReplicationLagCheck_Describe(t *testing.T) {
 
 	// Then
 	assert.Equal(t, "com.steadybit.extension_redis.instance.check-replication", desc.Id)
-	assert.Equal(t, "Replication Lag Check", desc.Label)
+	assert.Equal(t, "Replication lag check", desc.Label)
 	assert.Contains(t, desc.Description, "replication")
 	assert.Equal(t, TargetTypeInstance, desc.TargetSelection.TargetType)
 	assert.Equal(t, action_kit_api.Check, desc.Kind)
@@ -166,7 +166,7 @@ func TestReplicationLagCheck_Describe_WidgetConfiguration(t *testing.T) {
 	lineChart, ok := widgets[0].(action_kit_api.LineChartWidget)
 	require.True(t, ok, "expected LineChartWidget")
 
-	assert.Equal(t, "Redis Replication Lag", lineChart.Title)
+	assert.Equal(t, "Redis replication lag", lineChart.Title)
 	assert.Equal(t, action_kit_api.ComSteadybitWidgetLineChart, lineChart.Type)
 	assert.Equal(t, "redis_replication_lag", lineChart.Identity.MetricName)
 	assert.Equal(t, "redis.host", lineChart.Identity.From)
@@ -176,8 +176,8 @@ func TestReplicationLagCheck_Describe_WidgetConfiguration(t *testing.T) {
 	require.NotNil(t, lineChart.Grouping.ShowSummary)
 	assert.True(t, *lineChart.Grouping.ShowSummary)
 	require.Len(t, lineChart.Grouping.Groups, 2)
-	assert.Equal(t, "Link Up", lineChart.Grouping.Groups[0].Title)
-	assert.Equal(t, "Link Down", lineChart.Grouping.Groups[1].Title)
+	assert.Equal(t, "Link up", lineChart.Grouping.Groups[0].Title)
+	assert.Equal(t, "Link down", lineChart.Grouping.Groups[1].Title)
 }
 
 func TestReplicationLagCheck_Start_ConnectionError(t *testing.T) {

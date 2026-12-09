@@ -26,7 +26,7 @@ func TestClientPauseAttack_Describe(t *testing.T) {
 
 	// Then
 	assert.Equal(t, "com.steadybit.extension_redis.instance.client-pause", desc.Id)
-	assert.Equal(t, "Pause Write Clients", desc.Label)
+	assert.Equal(t, "Pause write clients", desc.Label)
 	assert.Contains(t, desc.Description, "CLIENT PAUSE WRITE")
 	assert.Equal(t, TargetTypeInstance, desc.TargetSelection.TargetType)
 	assert.Equal(t, action_kit_api.Attack, desc.Kind)

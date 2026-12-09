@@ -52,35 +52,35 @@ func (a *maxmemoryLimitAttack) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          "com.steadybit.extension_redis.instance.maxmemory-limit",
 		Label:       "Limit MaxMemory",
-		Description: "Reduces Redis maxmemory configuration to force key evictions or OOM errors. The original maxmemory and eviction policy are restored when the attack ends. Combine with Memory Usage Check to monitor the impact.",
+		Description: "Reduces Redis maxmemory configuration to force key evictions or OOM errors. The original maxmemory and eviction policy are restored when the attack ends. Combine with Memory usage check to monitor the impact.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(redisIcon),
 		TargetSelection: new(action_kit_api.TargetSelection{
 			TargetType: TargetTypeInstance,
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "by host and port",
+					Label:       "By host and port",
 					Description: new("Find Redis instance by host and port"),
 					Query:       "redis.host=\"\" AND redis.port=\"\"",
 				},
 			}),
 		}),
 		Technology:  new("Redis"),
-		Category:    new("resource"),
+		Category:    new("Resource"),
 		Kind:        action_kit_api.Attack,
 		TimeControl: action_kit_api.TimeControlExternal,
 		Parameters: []action_kit_api.ActionParameter{
 			{
 				Name:         "duration",
 				Label:        "Duration",
-				Description:  new("How long to apply the memory limit"),
+				Description:  new("How long to apply the memory limit."),
 				Type:         action_kit_api.ActionParameterTypeDuration,
 				DefaultValue: new("60s"),
 				Required:     new(true),
 			},
 			{
 				Name:         "maxmemory",
-				Label:        "Max Memory",
+				Label:        "Max memory",
 				Description:  new("Maximum memory limit (e.g., '10mb', '1gb', or bytes). Set to '1mb' for aggressive limiting."),
 				Type:         action_kit_api.ActionParameterTypeString,
 				DefaultValue: new("10mb"),
@@ -88,14 +88,14 @@ func (a *maxmemoryLimitAttack) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:         "evictionPolicy",
-				Label:        "Eviction Policy",
-				Description:  new("Memory eviction policy to apply"),
+				Label:        "Eviction policy",
+				Description:  new("Memory eviction policy to apply."),
 				Type:         action_kit_api.ActionParameterTypeString,
 				DefaultValue: new("noeviction"),
 				Required:     new(true),
 				Options: new([]action_kit_api.ParameterOption{
 					action_kit_api.ExplicitParameterOption{
-						Label: "No Eviction (return errors on write)",
+						Label: "No eviction (return errors on write)",
 						Value: "noeviction",
 					},
 					action_kit_api.ExplicitParameterOption{
@@ -119,7 +119,7 @@ func (a *maxmemoryLimitAttack) Describe() action_kit_api.ActionDescription {
 						Value: "volatile-ttl",
 					},
 					action_kit_api.ExplicitParameterOption{
-						Label: "Keep Original Policy",
+						Label: "Keep original policy",
 						Value: "keep",
 					},
 				}),

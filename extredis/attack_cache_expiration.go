@@ -94,7 +94,7 @@ func (a *cacheExpirationAttack) NewEmptyState() CacheExpirationState {
 func (a *cacheExpirationAttack) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          "com.steadybit.extension_redis.database.cache-expiration",
-		Label:       "Force Cache Expiration",
+		Label:       "Force cache expiration",
 		Description: "Sets TTL on string keys matching a pattern to force them to expire. Non-string keys are skipped. Optionally restores keys when attack stops.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(redisIcon),
@@ -102,14 +102,14 @@ func (a *cacheExpirationAttack) Describe() action_kit_api.ActionDescription {
 			TargetType: TargetTypeDatabase,
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "by host and database",
+					Label:       "By host and database",
 					Description: new("Find Redis database by host and index"),
 					Query:       "redis.host=\"\" AND redis.database.index=\"\"",
 				},
 			}),
 		}),
 		Technology:  new("Redis"),
-		Category:    new("state"),
+		Category:    new("State"),
 		Kind:        action_kit_api.Attack,
 		TimeControl: action_kit_api.TimeControlExternal,
 		Parameters: []action_kit_api.ActionParameter{
@@ -123,7 +123,7 @@ func (a *cacheExpirationAttack) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:         "pattern",
-				Label:        "Key Pattern",
+				Label:        "Key pattern",
 				Description:  new("Pattern to match keys for expiration (e.g., 'session:*', 'cache:*'). Only string keys will be affected."),
 				Type:         action_kit_api.ActionParameterTypeString,
 				DefaultValue: new(""),
@@ -139,7 +139,7 @@ func (a *cacheExpirationAttack) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:         "maxKeys",
-				Label:        "Max Keys",
+				Label:        "Max keys",
 				Description:  new("Maximum number of keys to affect (0 = unlimited, use with caution)"),
 				Type:         action_kit_api.ActionParameterTypeInteger,
 				DefaultValue: new("100"),
@@ -147,8 +147,8 @@ func (a *cacheExpirationAttack) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:         "restoreOnStop",
-				Label:        "Restore on Stop",
-				Description:  new("Restore expired keys with their original values and TTLs when attack stops"),
+				Label:        "Restore on stop",
+				Description:  new("Restore expired keys with their original values and TTLs when attack stops."),
 				Type:         action_kit_api.ActionParameterTypeBoolean,
 				DefaultValue: new("true"),
 				Required:     new(false),

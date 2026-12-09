@@ -45,36 +45,36 @@ func (a *connectionCountCheck) NewEmptyState() ConnectionCountCheckState {
 func (a *connectionCountCheck) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          "com.steadybit.extension_redis.instance.check-connections",
-		Label:       "Connection Count Check",
-		Description: "Monitors Redis connected clients count and fails the experiment if the threshold is exceeded. Supports both percentage-of-maxclients and absolute connection count thresholds. Use alongside Exhaust Connections to verify connection pool behavior.",
+		Label:       "Connection count check",
+		Description: "Monitors Redis connected clients count and fails the experiment if the threshold is exceeded. Supports both percentage-of-maxclients and absolute connection count thresholds. Use alongside Exhaust connections to verify connection pool behavior.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(redisIcon),
 		TargetSelection: new(action_kit_api.TargetSelection{
 			TargetType: TargetTypeInstance,
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "by host and port",
+					Label:       "By host and port",
 					Description: new("Find Redis instance by host and port"),
 					Query:       "redis.host=\"\" AND redis.port=\"\"",
 				},
 			}),
 		}),
 		Technology:  new("Redis"),
-		Category:    new("monitoring"),
+		Category:    new("Monitoring"),
 		Kind:        action_kit_api.Check,
 		TimeControl: action_kit_api.TimeControlInternal,
 		Parameters: []action_kit_api.ActionParameter{
 			{
 				Name:         "duration",
 				Label:        "Duration",
-				Description:  new("How long to monitor connection count"),
+				Description:  new("How long to monitor connection count."),
 				Type:         action_kit_api.ActionParameterTypeDuration,
 				DefaultValue: new("60s"),
 				Required:     new(true),
 			},
 			{
 				Name:         "maxConnectionsPct",
-				Label:        "Max Connections (%)",
+				Label:        "Max connections (%)",
 				Description:  new("Maximum allowed connections as percentage of maxclients (0 to disable)"),
 				Type:         action_kit_api.ActionParameterTypePercentage,
 				DefaultValue: new("80"),
@@ -82,7 +82,7 @@ func (a *connectionCountCheck) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:         "maxConnections",
-				Label:        "Max Connections (absolute)",
+				Label:        "Max connections (absolute)",
 				Description:  new("Maximum allowed number of connections (0 to disable)"),
 				Type:         action_kit_api.ActionParameterTypeInteger,
 				DefaultValue: new("0"),
@@ -96,7 +96,7 @@ func (a *connectionCountCheck) Describe() action_kit_api.ActionDescription {
 		Widgets: new([]action_kit_api.Widget{
 			action_kit_api.LineChartWidget{
 				Type:  action_kit_api.ComSteadybitWidgetLineChart,
-				Title: "Redis Connections",
+				Title: "Redis connections",
 				Identity: action_kit_api.LineChartWidgetIdentityConfig{
 					MetricName: "redis_connected_clients",
 					From:       "redis.host",

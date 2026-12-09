@@ -26,7 +26,7 @@ func TestMemoryCheck_Describe(t *testing.T) {
 
 	// Then
 	assert.Equal(t, "com.steadybit.extension_redis.instance.check-memory", desc.Id)
-	assert.Equal(t, "Memory Usage Check", desc.Label)
+	assert.Equal(t, "Memory usage check", desc.Label)
 	assert.Contains(t, desc.Description, "Monitors Redis memory usage")
 	assert.Equal(t, TargetTypeInstance, desc.TargetSelection.TargetType)
 	assert.Equal(t, action_kit_api.Check, desc.Kind)
@@ -413,7 +413,7 @@ func TestMemoryCheck_Describe_WidgetConfiguration(t *testing.T) {
 	lineChart, ok := widgets[0].(action_kit_api.LineChartWidget)
 	require.True(t, ok, "expected LineChartWidget")
 
-	assert.Equal(t, "Redis Memory Usage", lineChart.Title)
+	assert.Equal(t, "Redis memory usage", lineChart.Title)
 	assert.Equal(t, action_kit_api.ComSteadybitWidgetLineChart, lineChart.Type)
 	assert.Equal(t, "redis_memory_used", lineChart.Identity.MetricName)
 }

@@ -39,7 +39,7 @@ func TestInstanceDiscovery_DescribeTarget(t *testing.T) {
 	assert.Equal(t, "Redis instance", td.Label.One)
 	assert.Equal(t, "Redis instances", td.Label.Other)
 	require.NotNil(t, td.Category)
-	assert.Equal(t, "data store", *td.Category)
+	assert.Equal(t, "Data store", *td.Category)
 	require.NotNil(t, td.Icon)
 
 	// table columns

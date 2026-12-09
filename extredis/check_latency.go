@@ -44,37 +44,37 @@ func (a *latencyCheck) NewEmptyState() LatencyCheckState {
 func (a *latencyCheck) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          "com.steadybit.extension_redis.instance.check-latency",
-		Label:       "Latency Check",
-		Description: "Monitors Redis response latency and fails if threshold is exceeded",
+		Label:       "Latency check",
+		Description: "Monitors Redis response latency and fails if threshold is exceeded.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(redisIcon),
 		TargetSelection: new(action_kit_api.TargetSelection{
 			TargetType: TargetTypeInstance,
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "by host and port",
+					Label:       "By host and port",
 					Description: new("Find Redis instance by host and port"),
 					Query:       "redis.host=\"\" AND redis.port=\"\"",
 				},
 			}),
 		}),
 		Technology:  new("Redis"),
-		Category:    new("monitoring"),
+		Category:    new("Monitoring"),
 		Kind:        action_kit_api.Check,
 		TimeControl: action_kit_api.TimeControlInternal,
 		Parameters: []action_kit_api.ActionParameter{
 			{
 				Name:         "duration",
 				Label:        "Duration",
-				Description:  new("How long to monitor latency"),
+				Description:  new("How long to monitor latency."),
 				Type:         action_kit_api.ActionParameterTypeDuration,
 				DefaultValue: new("60s"),
 				Required:     new(true),
 			},
 			{
 				Name:         "maxLatencyMs",
-				Label:        "Max Latency (ms)",
-				Description:  new("Maximum allowed response latency in milliseconds"),
+				Label:        "Max latency (ms)",
+				Description:  new("Maximum allowed response latency in milliseconds."),
 				Type:         action_kit_api.ActionParameterTypeInteger,
 				DefaultValue: new("100"),
 				Required:     new(true),
@@ -87,7 +87,7 @@ func (a *latencyCheck) Describe() action_kit_api.ActionDescription {
 		Widgets: new([]action_kit_api.Widget{
 			action_kit_api.LineChartWidget{
 				Type:  action_kit_api.ComSteadybitWidgetLineChart,
-				Title: "Redis Latency",
+				Title: "Redis latency",
 				Identity: action_kit_api.LineChartWidgetIdentityConfig{
 					MetricName: "redis_latency_ms",
 					From:       "redis.host",
@@ -97,14 +97,14 @@ func (a *latencyCheck) Describe() action_kit_api.ActionDescription {
 					ShowSummary: new(true),
 					Groups: []action_kit_api.LineChartWidgetGroup{
 						{
-							Title: "Under Threshold",
+							Title: "Under threshold",
 							Color: "success",
 							Matcher: action_kit_api.LineChartWidgetGroupMatcherFallback{
 								Type: action_kit_api.ComSteadybitWidgetLineChartGroupMatcherFallback,
 							},
 						},
 						{
-							Title: "Threshold Violated",
+							Title: "Threshold violated",
 							Color: "warn",
 							Matcher: action_kit_api.LineChartWidgetGroupMatcherKeyEqualsValue{
 								Type:  action_kit_api.ComSteadybitWidgetLineChartGroupMatcherKeyEqualsValue,

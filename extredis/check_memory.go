@@ -44,7 +44,7 @@ func (a *memoryCheck) NewEmptyState() MemoryCheckState {
 func (a *memoryCheck) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          "com.steadybit.extension_redis.instance.check-memory",
-		Label:       "Memory Usage Check",
+		Label:       "Memory usage check",
 		Description: "Monitors Redis memory usage and fails the experiment if the threshold is exceeded. Supports both percentage-of-maxmemory and absolute MB thresholds. Use alongside Limit MaxMemory to verify eviction behavior.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(redisIcon),
@@ -52,28 +52,28 @@ func (a *memoryCheck) Describe() action_kit_api.ActionDescription {
 			TargetType: TargetTypeInstance,
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "by host and port",
+					Label:       "By host and port",
 					Description: new("Find Redis instance by host and port"),
 					Query:       "redis.host=\"\" AND redis.port=\"\"",
 				},
 			}),
 		}),
 		Technology:  new("Redis"),
-		Category:    new("monitoring"),
+		Category:    new("Monitoring"),
 		Kind:        action_kit_api.Check,
 		TimeControl: action_kit_api.TimeControlInternal,
 		Parameters: []action_kit_api.ActionParameter{
 			{
 				Name:         "duration",
 				Label:        "Duration",
-				Description:  new("How long to monitor memory usage"),
+				Description:  new("How long to monitor memory usage."),
 				Type:         action_kit_api.ActionParameterTypeDuration,
 				DefaultValue: new("60s"),
 				Required:     new(true),
 			},
 			{
 				Name:         "maxMemoryPercent",
-				Label:        "Max Memory Percent",
+				Label:        "Max memory percent",
 				Description:  new("Maximum allowed memory usage as percentage of maxmemory (0 to disable)"),
 				Type:         action_kit_api.ActionParameterTypePercentage,
 				DefaultValue: new("80"),
@@ -81,7 +81,7 @@ func (a *memoryCheck) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:         "maxMemoryBytes",
-				Label:        "Max Memory (MB)",
+				Label:        "Max memory (MB)",
 				Description:  new("Maximum allowed memory usage in MB (0 to disable)"),
 				Type:         action_kit_api.ActionParameterTypeInteger,
 				DefaultValue: new("0"),
@@ -95,7 +95,7 @@ func (a *memoryCheck) Describe() action_kit_api.ActionDescription {
 		Widgets: new([]action_kit_api.Widget{
 			action_kit_api.LineChartWidget{
 				Type:  action_kit_api.ComSteadybitWidgetLineChart,
-				Title: "Redis Memory Usage",
+				Title: "Redis memory usage",
 				Identity: action_kit_api.LineChartWidgetIdentityConfig{
 					MetricName: "redis_memory_used",
 					From:       "redis.host",

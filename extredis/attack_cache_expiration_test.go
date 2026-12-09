@@ -26,7 +26,7 @@ func TestCacheExpirationAttack_Describe(t *testing.T) {
 
 	// Then
 	assert.Equal(t, "com.steadybit.extension_redis.database.cache-expiration", desc.Id)
-	assert.Equal(t, "Force Cache Expiration", desc.Label)
+	assert.Equal(t, "Force cache expiration", desc.Label)
 	assert.Contains(t, desc.Description, "TTL")
 	assert.Equal(t, TargetTypeDatabase, desc.TargetSelection.TargetType)
 	assert.Equal(t, action_kit_api.Attack, desc.Kind)
