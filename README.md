@@ -13,7 +13,7 @@ Learn about the capabilities of this extension in our [Reliability Hub](https://
 | `STEADYBIT_EXTENSION_DISCOVERY_INTERVAL_DATABASE_SECONDS` | No | Interval for database discovery (default: 60) |
 | `STEADYBIT_EXTENSION_INSECURE_SKIP_VERIFY` | No | Skip TLS certificate verification for all `rediss://` endpoints (Helm: `redis.insecureSkipVerify`, default: false). See [Importing your own certificates](#importing-your-own-certificates) |
 
-### Endpoint Configuration
+### Endpoint configuration
 
 The `STEADYBIT_EXTENSION_ENDPOINTS_JSON` environment variable should contain a JSON array of Redis endpoint configurations:
 
@@ -30,7 +30,7 @@ The `STEADYBIT_EXTENSION_ENDPOINTS_JSON` environment variable should contain a J
 ]
 ```
 
-### TLS Configuration
+### TLS configuration
 
 For TLS connections, use the `rediss://` URL scheme:
 
@@ -93,9 +93,9 @@ extensions:
 - [Group Matching](https://github.com/steadybit/discovery-kit/blob/main/docs/target-enrichment.md#group-matching) —
   tag discovered targets with a group, so enrichment rules only match within it.
 
-## Supported Targets
+## Supported targets
 
-### Redis Instance
+### Redis instance
 
 Discovers Redis instances and exposes attributes like:
 - `redis.host` - Redis host
@@ -104,18 +104,18 @@ Discovers Redis instances and exposes attributes like:
 - `redis.role` - Instance role (master/replica)
 - `redis.cluster.enabled` - Cluster mode status
 
-### Redis Database
+### Redis database
 
 Discovers Redis databases (db0-db15) and exposes:
 - `redis.database.index` - Database index
 - `redis.database.keys` - Key count in database
 - `redis.database.name` - Database name (e.g., "db0")
 
-## Supported Actions
+## Supported actions
 
 ### Attacks
 
-#### Exhaust Connections
+#### Exhaust connections
 - **ID**: `com.steadybit.extension_redis.instance.connection-exhaustion`
 - **Target**: Instance
 - **Description**: Opens many connections to test connection limit handling
@@ -123,7 +123,7 @@ Discovers Redis databases (db0-db15) and exposes:
   - `duration` - How long to hold connections
   - `numConnections` - Number of connections to open (default: 100)
 
-#### Pause Write Clients
+#### Pause write clients
 - **ID**: `com.steadybit.extension_redis.instance.client-pause`
 - **Target**: Instance
 - **Description**: Suspends write command processing using `CLIENT PAUSE ... WRITE`. Reads (including the extension's discovery probes) keep flowing, so this attack is fully reversible — `CLIENT UNPAUSE` works because Redis only stalls data-writing commands during a WRITE pause.
@@ -142,7 +142,7 @@ Discovers Redis databases (db0-db15) and exposes:
   - `evictionPolicy` - noeviction, allkeys-lru, allkeys-lfu, volatile-lru, volatile-ttl, or keep original
 - **Reversibility**: Fully reversible - restores original settings on stop
 
-#### Force Cache Expiration
+#### Force cache expiration
 - **ID**: `com.steadybit.extension_redis.database.cache-expiration`
 - **Target**: Database
 - **Description**: Sets TTL on string keys matching a pattern to force expiration (non-string keys are skipped)
@@ -164,7 +164,7 @@ Discovers Redis databases (db0-db15) and exposes:
 
 ### Checks
 
-#### Memory Usage Check
+#### Memory usage check
 - **ID**: `com.steadybit.extension_redis.instance.check-memory`
 - **Target**: Instance
 - **Description**: Monitors Redis memory usage and fails if threshold exceeded
@@ -173,7 +173,7 @@ Discovers Redis databases (db0-db15) and exposes:
   - `maxMemoryPercent` - Max memory as % of maxmemory (default: 80%)
   - `maxMemoryBytes` - Max memory in MB (optional)
 
-#### Latency Check
+#### Latency check
 - **ID**: `com.steadybit.extension_redis.instance.check-latency`
 - **Target**: Instance
 - **Description**: Monitors Redis response latency
@@ -181,7 +181,7 @@ Discovers Redis databases (db0-db15) and exposes:
   - `duration` - Monitoring duration
   - `maxLatencyMs` - Maximum allowed latency in ms (default: 100)
 
-#### Connection Count Check
+#### Connection count check
 - **ID**: `com.steadybit.extension_redis.instance.check-connections`
 - **Target**: Instance
 - **Description**: Monitors connected clients and fails if threshold exceeded
@@ -190,7 +190,7 @@ Discovers Redis databases (db0-db15) and exposes:
   - `maxConnectionsPct` - Max connections as % of maxclients (default: 80%)
   - `maxConnections` - Absolute max connections (optional)
 
-#### Replication Lag Check
+#### Replication lag check
 - **ID**: `com.steadybit.extension_redis.instance.check-replication`
 - **Target**: Instance
 - **Description**: Monitors Redis replication status and lag for replicas
@@ -199,11 +199,11 @@ Discovers Redis databases (db0-db15) and exposes:
   - `maxLagSeconds` - Maximum allowed replication lag (default: 10s)
   - `requireLinkUp` - Fail if master link is down (default: true)
 
-## Demo Environment & Chaos Experiments
+## Demo environment & chaos experiments
 
 A complete demo environment with a sample application and chaos engineering experiments is available in the `demo/` directory.
 
-### Quick Start
+### Quick start
 
 ```bash
 cd demo
@@ -216,7 +216,7 @@ This starts:
 - **demo-app**: Sample app with caching (port 3400)
 - **load-generator**: Continuous traffic generator
 
-### Chaos Experiments
+### Chaos experiments
 
 See [demo/CHAOS_EXPERIMENTS.md](demo/CHAOS_EXPERIMENTS.md) for detailed chaos engineering scenarios including:
 
