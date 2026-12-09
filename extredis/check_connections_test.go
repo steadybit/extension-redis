@@ -26,7 +26,7 @@ func TestConnectionCountCheck_Describe(t *testing.T) {
 
 	// Then
 	assert.Equal(t, "com.steadybit.extension_redis.instance.check-connections", desc.Id)
-	assert.Equal(t, "Connection Count Check", desc.Label)
+	assert.Equal(t, "Connection count check", desc.Label)
 	assert.Contains(t, desc.Description, "connected clients")
 	assert.Equal(t, TargetTypeInstance, desc.TargetSelection.TargetType)
 	assert.Equal(t, action_kit_api.Check, desc.Kind)
@@ -192,7 +192,7 @@ func TestConnectionCountCheck_Describe_WidgetConfiguration(t *testing.T) {
 	lineChart, ok := widgets[0].(action_kit_api.LineChartWidget)
 	require.True(t, ok, "expected LineChartWidget")
 
-	assert.Equal(t, "Redis Connections", lineChart.Title)
+	assert.Equal(t, "Redis connections", lineChart.Title)
 	assert.Equal(t, action_kit_api.ComSteadybitWidgetLineChart, lineChart.Type)
 	assert.Equal(t, "redis_connected_clients", lineChart.Identity.MetricName)
 	assert.Equal(t, "redis.host", lineChart.Identity.From)

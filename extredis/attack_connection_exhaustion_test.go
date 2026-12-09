@@ -27,7 +27,7 @@ func TestConnectionExhaustionAttack_Describe(t *testing.T) {
 
 	// Then
 	assert.Equal(t, "com.steadybit.extension_redis.instance.connection-exhaustion", desc.Id)
-	assert.Equal(t, "Exhaust Connections", desc.Label)
+	assert.Equal(t, "Exhaust connections", desc.Label)
 	assert.Contains(t, desc.Description, "Opens many connections")
 	assert.Equal(t, TargetTypeInstance, desc.TargetSelection.TargetType)
 	assert.Equal(t, action_kit_api.Attack, desc.Kind)

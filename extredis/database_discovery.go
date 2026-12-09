@@ -48,7 +48,7 @@ func (d *redisDatabaseDiscovery) DescribeTarget() discovery_kit_api.TargetDescri
 	return discovery_kit_api.TargetDescription{
 		Id:       TargetTypeDatabase,
 		Label:    discovery_kit_api.PluralLabel{One: "Redis database", Other: "Redis databases"},
-		Category: new("data store"),
+		Category: new("Data store"),
 		Version:  extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:     new(redisIcon),
 		Table: discovery_kit_api.Table{

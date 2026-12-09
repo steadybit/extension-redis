@@ -52,7 +52,7 @@ func (a *clientPauseAttack) NewEmptyState() ClientPauseState {
 func (a *clientPauseAttack) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          "com.steadybit.extension_redis.instance.client-pause",
-		Label:       "Pause Write Clients",
+		Label:       "Pause write clients",
 		Description: "Pauses write commands on the Redis instance using CLIENT PAUSE WRITE.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(redisIcon),
@@ -60,21 +60,21 @@ func (a *clientPauseAttack) Describe() action_kit_api.ActionDescription {
 			TargetType: TargetTypeInstance,
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "by host and port",
+					Label:       "By host and port",
 					Description: new("Find Redis instance by host and port"),
 					Query:       "redis.host=\"\" AND redis.port=\"\"",
 				},
 			}),
 		}),
 		Technology:  new("Redis"),
-		Category:    new("network"),
+		Category:    new("Network"),
 		Kind:        action_kit_api.Attack,
 		TimeControl: action_kit_api.TimeControlExternal,
 		Parameters: []action_kit_api.ActionParameter{
 			{
 				Name:         "duration",
 				Label:        "Duration",
-				Description:  new("How long to pause write commands"),
+				Description:  new("How long to pause write commands."),
 				Type:         action_kit_api.ActionParameterTypeDuration,
 				DefaultValue: new("30s"),
 				Required:     new(true),

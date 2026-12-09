@@ -41,21 +41,21 @@ func (a *sentinelStopAttack) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          "com.steadybit.extension_redis.instance.sentinel-stop",
 		Label:       "Stop Sentinel",
-		Description: "Stops the Redis Sentinel server for a specific duration using DEBUG SLEEP, making it unresponsive to all clients and other Sentinels",
+		Description: "Stops the Redis Sentinel server for a specific duration using DEBUG SLEEP, making it unresponsive to all clients and other Sentinels.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(redisIcon),
 		TargetSelection: new(action_kit_api.TargetSelection{
 			TargetType: TargetTypeInstance,
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "by host and port",
+					Label:       "By host and port",
 					Description: new("Find Redis Sentinel by host and port"),
 					Query:       "redis.host=\"\" AND redis.port=\"\"",
 				},
 			}),
 		}),
 		Technology:  new("Redis"),
-		Category:    new("availability"),
+		Category:    new("Availability"),
 		Kind:        action_kit_api.Attack,
 		TimeControl: action_kit_api.TimeControlInternal,
 		Parameters: []action_kit_api.ActionParameter{

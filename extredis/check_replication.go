@@ -46,7 +46,7 @@ func (a *replicationLagCheck) NewEmptyState() ReplicationLagCheckState {
 func (a *replicationLagCheck) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          "com.steadybit.extension_redis.instance.check-replication",
-		Label:       "Replication Lag Check",
+		Label:       "Replication lag check",
 		Description: "Monitors Redis replication status and lag for replicas. Fails if replication lag exceeds the threshold or if the master link goes down (configurable). Use to verify replication resilience during fault injection.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(redisIcon),
@@ -54,37 +54,37 @@ func (a *replicationLagCheck) Describe() action_kit_api.ActionDescription {
 			TargetType: TargetTypeInstance,
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "by host and port",
+					Label:       "By host and port",
 					Description: new("Find Redis instance by host and port"),
 					Query:       "redis.host=\"\" AND redis.port=\"\"",
 				},
 			}),
 		}),
 		Technology:  new("Redis"),
-		Category:    new("monitoring"),
+		Category:    new("Monitoring"),
 		Kind:        action_kit_api.Check,
 		TimeControl: action_kit_api.TimeControlInternal,
 		Parameters: []action_kit_api.ActionParameter{
 			{
 				Name:         "duration",
 				Label:        "Duration",
-				Description:  new("How long to monitor replication"),
+				Description:  new("How long to monitor replication."),
 				Type:         action_kit_api.ActionParameterTypeDuration,
 				DefaultValue: new("60s"),
 				Required:     new(true),
 			},
 			{
 				Name:         "maxLagSeconds",
-				Label:        "Max Lag (seconds)",
-				Description:  new("Maximum allowed replication lag in seconds"),
+				Label:        "Max lag (seconds)",
+				Description:  new("Maximum allowed replication lag in seconds."),
 				Type:         action_kit_api.ActionParameterTypeInteger,
 				DefaultValue: new("10"),
 				Required:     new(true),
 			},
 			{
 				Name:         "requireLinkUp",
-				Label:        "Require Link Up",
-				Description:  new("Fail if master link is down"),
+				Label:        "Require link up",
+				Description:  new("Fail if master link is down."),
 				Type:         action_kit_api.ActionParameterTypeBoolean,
 				DefaultValue: new("true"),
 				Required:     new(false),
@@ -97,7 +97,7 @@ func (a *replicationLagCheck) Describe() action_kit_api.ActionDescription {
 		Widgets: new([]action_kit_api.Widget{
 			action_kit_api.LineChartWidget{
 				Type:  action_kit_api.ComSteadybitWidgetLineChart,
-				Title: "Redis Replication Lag",
+				Title: "Redis replication lag",
 				Identity: action_kit_api.LineChartWidgetIdentityConfig{
 					MetricName: "redis_replication_lag",
 					From:       "redis.host",
@@ -107,7 +107,7 @@ func (a *replicationLagCheck) Describe() action_kit_api.ActionDescription {
 					ShowSummary: new(true),
 					Groups: []action_kit_api.LineChartWidgetGroup{
 						{
-							Title: "Link Up",
+							Title: "Link up",
 							Color: "success",
 							Matcher: action_kit_api.LineChartWidgetGroupMatcherKeyEqualsValue{
 								Type:  action_kit_api.ComSteadybitWidgetLineChartGroupMatcherKeyEqualsValue,
@@ -116,7 +116,7 @@ func (a *replicationLagCheck) Describe() action_kit_api.ActionDescription {
 							},
 						},
 						{
-							Title: "Link Down",
+							Title: "Link down",
 							Color: "danger",
 							Matcher: action_kit_api.LineChartWidgetGroupMatcherFallback{
 								Type: action_kit_api.ComSteadybitWidgetLineChartGroupMatcherFallback,
@@ -128,7 +128,7 @@ func (a *replicationLagCheck) Describe() action_kit_api.ActionDescription {
 					MetricValueTitle: new("Lag (seconds)"),
 					AdditionalContent: []action_kit_api.LineChartWidgetTooltipContent{
 						{From: "redis.host", Title: "Host"},
-						{From: "master_link_status", Title: "Link Status"},
+						{From: "master_link_status", Title: "Link status"},
 					},
 				}),
 			},

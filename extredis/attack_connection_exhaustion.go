@@ -101,7 +101,7 @@ func (a *connectionExhaustionAttack) NewEmptyState() ConnectionExhaustionState {
 func (a *connectionExhaustionAttack) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          "com.steadybit.extension_redis.instance.connection-exhaustion",
-		Label:       "Exhaust Connections",
+		Label:       "Exhaust connections",
 		Description: "Opens many connections to Redis to exhaust the connection pool and test connection limit handling. Combine with Connection Count Check to verify your application handles connection pressure gracefully.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(redisIcon),
@@ -109,29 +109,29 @@ func (a *connectionExhaustionAttack) Describe() action_kit_api.ActionDescription
 			TargetType: TargetTypeInstance,
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "by host and port",
+					Label:       "By host and port",
 					Description: new("Find Redis instance by host and port"),
 					Query:       "redis.host=\"\" AND redis.port=\"\"",
 				},
 			}),
 		}),
 		Technology:  new("Redis"),
-		Category:    new("resource"),
+		Category:    new("Resource"),
 		Kind:        action_kit_api.Attack,
 		TimeControl: action_kit_api.TimeControlExternal,
 		Parameters: []action_kit_api.ActionParameter{
 			{
 				Name:         "duration",
 				Label:        "Duration",
-				Description:  new("How long to hold connections open"),
+				Description:  new("How long to hold connections open."),
 				Type:         action_kit_api.ActionParameterTypeDuration,
 				DefaultValue: new("60s"),
 				Required:     new(true),
 			},
 			{
 				Name:         "numConnections",
-				Label:        "Number of Connections",
-				Description:  new("Number of connections to open"),
+				Label:        "Number of connections",
+				Description:  new("Number of connections to open."),
 				Type:         action_kit_api.ActionParameterTypeInteger,
 				DefaultValue: new("100"),
 				Required:     new(true),
