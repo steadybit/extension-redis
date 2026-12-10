@@ -117,7 +117,7 @@ func (a *sentinelStopAttack) Start(ctx context.Context, state *SentinelStopState
 	} else {
 		redisMode := info["redis_mode"]
 		if redisMode == "cluster" {
-			return nil, fmt.Errorf("sentinel stop is not applicable to Redis Cluster nodes (redis_mode=cluster). Use \"Pause write clients\" or \"Exhaust connections\" to disrupt cluster nodes")
+			return nil, fmt.Errorf("\"Stop Sentinel\" is not applicable to Redis Cluster nodes (redis_mode=cluster). Use \"Pause write clients\" or \"Exhaust connections\" to disrupt cluster nodes")
 		}
 		if redisMode != "sentinel" {
 			log.Warn().Str("redis_mode", redisMode).Msg("Target instance is not running in sentinel mode")

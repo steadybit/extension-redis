@@ -306,7 +306,7 @@ func (a *cacheExpirationAttack) Start(ctx context.Context, state *CacheExpiratio
 			if state.MaxBackupBytes > 0 && state.TotalBackupBytes+valueSize > state.MaxBackupBytes {
 				return nil, fmt.Errorf(
 					"backup size would exceed limit: %d matching keys require more than %d MB of backup storage (already accumulated %d bytes, next key is %d bytes). "+
-						"No keys were modified. Reduce the number of affected keys using the \"maxKeys\" parameter or a more specific pattern, "+
+						"No keys were modified. Reduce the number of affected keys using the \"Max keys\" parameter or a more specific pattern, "+
 						"or increase \"maxBackupSizeBytes\" in the endpoint configuration",
 					len(stringKeys), state.MaxBackupBytes/1024/1024, state.TotalBackupBytes, valueSize)
 			}
