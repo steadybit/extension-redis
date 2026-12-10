@@ -102,7 +102,7 @@ func (a *cacheExpirationAttack) Describe() action_kit_api.ActionDescription {
 			TargetType: TargetTypeDatabase,
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "By host and database",
+					Label:       "Host and database",
 					Description: new("Find Redis database by host and index"),
 					Query:       "redis.host=\"\" AND redis.database.index=\"\"",
 				},

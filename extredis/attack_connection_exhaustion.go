@@ -109,7 +109,7 @@ func (a *connectionExhaustionAttack) Describe() action_kit_api.ActionDescription
 			TargetType: TargetTypeInstance,
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "By host and port",
+					Label:       "Host and port",
 					Description: new("Find Redis instance by host and port"),
 					Query:       "redis.host=\"\" AND redis.port=\"\"",
 				},
