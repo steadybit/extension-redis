@@ -123,7 +123,7 @@ func (a *sentinelStopAttack) Start(ctx context.Context, state *SentinelStopState
 			log.Warn().Str("redis_mode", redisMode).Msg("Target instance is not running in sentinel mode")
 			messages = append(messages, action_kit_api.Message{
 				Level:   extutil.Ptr(action_kit_api.Warn),
-				Message: fmt.Sprintf("Warning: Target instance reports redis_mode=%q (expected 'sentinel'). Proceeding with DEBUG SLEEP anyway.", redisMode),
+				Message: fmt.Sprintf("Warning: Target instance reports redis_mode=\"%s\" (expected \"sentinel\"). Proceeding with DEBUG SLEEP anyway.", redisMode),
 			})
 		}
 	}

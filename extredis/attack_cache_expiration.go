@@ -124,7 +124,7 @@ func (a *cacheExpirationAttack) Describe() action_kit_api.ActionDescription {
 			{
 				Name:         "pattern",
 				Label:        "Key pattern",
-				Description:  new("Pattern to match keys for expiration (e.g., 'session:*', 'cache:*'). Only string keys will be affected."),
+				Description:  new("Pattern to match keys for expiration (e.g., \"session:*\", \"cache:*\"). Only string keys will be affected."),
 				Type:         action_kit_api.ActionParameterTypeString,
 				DefaultValue: new(""),
 				Required:     new(true),
@@ -240,7 +240,7 @@ func (a *cacheExpirationAttack) Prepare(ctx context.Context, state *CacheExpirat
 	}
 
 	if len(candidateKeys) == 0 {
-		return nil, fmt.Errorf("no keys found matching pattern '%s'", state.Pattern)
+		return nil, fmt.Errorf("no keys found matching pattern \"%s\"", state.Pattern)
 	}
 
 	// Filter to string keys only and apply max limit
@@ -263,7 +263,7 @@ func (a *cacheExpirationAttack) Prepare(ctx context.Context, state *CacheExpirat
 	}
 
 	if len(stringKeys) == 0 {
-		return nil, fmt.Errorf("no string keys found matching pattern '%s' (found %d keys but %d were non-string types)", state.Pattern, len(candidateKeys), skippedNonString)
+		return nil, fmt.Errorf("no string keys found matching pattern \"%s\" (found %d keys but %d were non-string types)", state.Pattern, len(candidateKeys), skippedNonString)
 	}
 
 	state.MatchedKeys = stringKeys
@@ -306,8 +306,8 @@ func (a *cacheExpirationAttack) Start(ctx context.Context, state *CacheExpiratio
 			if state.MaxBackupBytes > 0 && state.TotalBackupBytes+valueSize > state.MaxBackupBytes {
 				return nil, fmt.Errorf(
 					"backup size would exceed limit: %d matching keys require more than %d MB of backup storage (already accumulated %d bytes, next key is %d bytes). "+
-						"No keys were modified. Reduce the number of affected keys using the 'maxKeys' parameter or a more specific pattern, "+
-						"or increase 'maxBackupSizeBytes' in the endpoint configuration",
+						"No keys were modified. Reduce the number of affected keys using the \"maxKeys\" parameter or a more specific pattern, "+
+						"or increase \"maxBackupSizeBytes\" in the endpoint configuration",
 					len(stringKeys), state.MaxBackupBytes/1024/1024, state.TotalBackupBytes, valueSize)
 			}
 			state.TotalBackupBytes += valueSize
@@ -357,7 +357,7 @@ func (a *cacheExpirationAttack) Start(ctx context.Context, state *CacheExpiratio
 		expireCount++
 	}
 
-	msg := fmt.Sprintf("Set TTL of %d seconds on %d string keys matching pattern '%s'", state.TTLSeconds, expireCount, state.Pattern)
+	msg := fmt.Sprintf("Set TTL of %d seconds on %d string keys matching pattern \"%s\"", state.TTLSeconds, expireCount, state.Pattern)
 	if state.SkippedNonString > 0 {
 		msg += fmt.Sprintf(" (skipped %d non-string keys)", state.SkippedNonString)
 	}

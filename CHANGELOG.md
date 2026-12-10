@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- fix: texts quote values and labels with double quotes instead of single quotes
 - fix: "Stop Sentinel" is in the "State" category instead of its own "Availability" category
 - fix: prefill query labels name what the query is filled with, without a leading "By" (e.g. "Prefill query with: Table name")
 - fix: "Limit maxmemory" names the Redis setting as Redis writes it

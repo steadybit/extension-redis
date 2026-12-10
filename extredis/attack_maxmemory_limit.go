@@ -81,7 +81,7 @@ func (a *maxmemoryLimitAttack) Describe() action_kit_api.ActionDescription {
 			{
 				Name:         "maxmemory",
 				Label:        "Max memory",
-				Description:  new("Maximum memory limit (e.g., '10mb', '1gb', or bytes). Set to '1mb' for aggressive limiting."),
+				Description:  new("Maximum memory limit (e.g., \"10mb\", \"1gb\", or bytes). Set to \"1mb\" for aggressive limiting."),
 				Type:         action_kit_api.ActionParameterTypeString,
 				DefaultValue: new("10mb"),
 				Required:     new(true),
@@ -263,12 +263,12 @@ func (a *maxmemoryLimitAttack) Start(ctx context.Context, state *MaxmemoryLimitS
 	case "allkeys-lru", "allkeys-lfu", "allkeys-random":
 		messages = append(messages, action_kit_api.Message{
 			Level:   extutil.Ptr(action_kit_api.Warn),
-			Message: fmt.Sprintf("WARNING: Eviction policy '%s' will PERMANENTLY DELETE keys when memory limit is reached. Evicted data cannot be recovered. Consider using 'noeviction' to return OOM errors instead.", activePolicy),
+			Message: fmt.Sprintf("WARNING: Eviction policy \"%s\" will PERMANENTLY DELETE keys when memory limit is reached. Evicted data cannot be recovered. Consider using \"noeviction\" to return OOM errors instead.", activePolicy),
 		})
 	case "volatile-lru", "volatile-lfu", "volatile-random", "volatile-ttl":
 		messages = append(messages, action_kit_api.Message{
 			Level:   extutil.Ptr(action_kit_api.Warn),
-			Message: fmt.Sprintf("WARNING: Eviction policy '%s' will permanently delete keys with TTL when memory limit is reached.", activePolicy),
+			Message: fmt.Sprintf("WARNING: Eviction policy \"%s\" will permanently delete keys with TTL when memory limit is reached.", activePolicy),
 		})
 	}
 
