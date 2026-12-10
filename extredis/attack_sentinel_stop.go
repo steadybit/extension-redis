@@ -55,7 +55,7 @@ func (a *sentinelStopAttack) Describe() action_kit_api.ActionDescription {
 			}),
 		}),
 		Technology:  new("Redis"),
-		Category:    new("Availability"),
+		Category:    new("State"),
 		Kind:        action_kit_api.Attack,
 		TimeControl: action_kit_api.TimeControlInternal,
 		Parameters: []action_kit_api.ActionParameter{
