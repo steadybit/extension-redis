@@ -132,7 +132,7 @@ Discovers Redis databases (db0-db15) and exposes:
 - **Reversibility**: Stop sends `CLIENT UNPAUSE`; pause also auto-expires after the configured duration.
 - **Why writes only**: `CLIENT PAUSE ALL` cannot be aborted early — Redis applies the pause check to every non-master command, including `CLIENT UNPAUSE` itself, so the attack would run for its full duration with no way to roll back. WRITE mode avoids that trap.
 
-#### Limit MaxMemory
+#### Limit maxmemory
 - **ID**: `com.steadybit.extension_redis.instance.maxmemory-limit`
 - **Target**: Instance
 - **Description**: Reduces Redis maxmemory to force evictions or OOM errors

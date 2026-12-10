@@ -27,7 +27,7 @@ func TestMaxmemoryLimitAttack_Describe(t *testing.T) {
 
 	// Then
 	assert.Equal(t, "com.steadybit.extension_redis.instance.maxmemory-limit", desc.Id)
-	assert.Equal(t, "Limit MaxMemory", desc.Label)
+	assert.Equal(t, "Limit maxmemory", desc.Label)
 	assert.Contains(t, desc.Description, "maxmemory")
 	assert.Equal(t, TargetTypeInstance, desc.TargetSelection.TargetType)
 	assert.Equal(t, action_kit_api.Attack, desc.Kind)

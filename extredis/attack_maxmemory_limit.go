@@ -51,7 +51,7 @@ func (a *maxmemoryLimitAttack) NewEmptyState() MaxmemoryLimitState {
 func (a *maxmemoryLimitAttack) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          "com.steadybit.extension_redis.instance.maxmemory-limit",
-		Label:       "Limit MaxMemory",
+		Label:       "Limit maxmemory",
 		Description: "Reduces Redis maxmemory configuration to force key evictions or OOM errors. The original maxmemory and eviction policy are restored when the attack ends. Combine with Memory usage check to monitor the impact.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(redisIcon),
@@ -297,7 +297,7 @@ func (a *maxmemoryLimitAttack) Status(ctx context.Context, state *MaxmemoryLimit
 		Messages: new([]action_kit_api.Message{
 			{
 				Level:   extutil.Ptr(action_kit_api.Info),
-				Message: fmt.Sprintf("MaxMemory limit active: %s, current usage: %s", state.NewMaxmemory, memoryInfo),
+				Message: fmt.Sprintf("maxmemory limit active: %s, current usage: %s", state.NewMaxmemory, memoryInfo),
 			},
 		}),
 	}, nil

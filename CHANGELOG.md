@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- fix: "Limit maxmemory" names the Redis setting as Redis writes it
 - fix: sentence case for all user-visible labels, following the [wording guide](https://github.com/steadybit/extension-kit/blob/main/docs/wording.md)
 
 ## v1.1.27
