@@ -4,7 +4,7 @@ redis:
   # Redis authentication configuration
   auth:
     # Use an existing secret for management endpoints JSON
-    # The secret must contain a key 'endpoints-json' with the JSON array
+    # The secret must contain a key "endpoints-json" with the JSON array
     existingSecret: ""
     # Inline management endpoints configuration (ignored if existingSecret is set)
     # Example:

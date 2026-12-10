@@ -51,15 +51,15 @@ func (a *maxmemoryLimitAttack) NewEmptyState() MaxmemoryLimitState {
 func (a *maxmemoryLimitAttack) Describe() action_kit_api.ActionDescription {
 	return action_kit_api.ActionDescription{
 		Id:          "com.steadybit.extension_redis.instance.maxmemory-limit",
-		Label:       "Limit MaxMemory",
-		Description: "Reduces Redis maxmemory configuration to force key evictions or OOM errors. The original maxmemory and eviction policy are restored when the attack ends. Combine with Memory usage check to monitor the impact.",
+		Label:       "Limit maxmemory",
+		Description: "Reduces Redis maxmemory configuration to force key evictions or OOM errors. The original maxmemory and eviction policy are restored when the attack ends. Combine with \"Memory usage check\" to monitor the impact.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(redisIcon),
 		TargetSelection: new(action_kit_api.TargetSelection{
 			TargetType: TargetTypeInstance,
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "By host and port",
+					Label:       "Host and port",
 					Description: new("Find Redis instance by host and port"),
 					Query:       "redis.host=\"\" AND redis.port=\"\"",
 				},
@@ -81,7 +81,7 @@ func (a *maxmemoryLimitAttack) Describe() action_kit_api.ActionDescription {
 			{
 				Name:         "maxmemory",
 				Label:        "Max memory",
-				Description:  new("Maximum memory limit (e.g., '10mb', '1gb', or bytes). Set to '1mb' for aggressive limiting."),
+				Description:  new("Maximum memory limit (e.g., \"10mb\", \"1gb\", or bytes). Set to \"1mb\" for aggressive limiting."),
 				Type:         action_kit_api.ActionParameterTypeString,
 				DefaultValue: new("10mb"),
 				Required:     new(true),
@@ -263,12 +263,12 @@ func (a *maxmemoryLimitAttack) Start(ctx context.Context, state *MaxmemoryLimitS
 	case "allkeys-lru", "allkeys-lfu", "allkeys-random":
 		messages = append(messages, action_kit_api.Message{
 			Level:   extutil.Ptr(action_kit_api.Warn),
-			Message: fmt.Sprintf("WARNING: Eviction policy '%s' will PERMANENTLY DELETE keys when memory limit is reached. Evicted data cannot be recovered. Consider using 'noeviction' to return OOM errors instead.", activePolicy),
+			Message: fmt.Sprintf("WARNING: Eviction policy \"%s\" will PERMANENTLY DELETE keys when memory limit is reached. Evicted data cannot be recovered. Consider using \"noeviction\" to return OOM errors instead.", activePolicy),
 		})
 	case "volatile-lru", "volatile-lfu", "volatile-random", "volatile-ttl":
 		messages = append(messages, action_kit_api.Message{
 			Level:   extutil.Ptr(action_kit_api.Warn),
-			Message: fmt.Sprintf("WARNING: Eviction policy '%s' will permanently delete keys with TTL when memory limit is reached.", activePolicy),
+			Message: fmt.Sprintf("WARNING: Eviction policy \"%s\" will permanently delete keys with TTL when memory limit is reached.", activePolicy),
 		})
 	}
 
@@ -297,7 +297,7 @@ func (a *maxmemoryLimitAttack) Status(ctx context.Context, state *MaxmemoryLimit
 		Messages: new([]action_kit_api.Message{
 			{
 				Level:   extutil.Ptr(action_kit_api.Info),
-				Message: fmt.Sprintf("MaxMemory limit active: %s, current usage: %s", state.NewMaxmemory, memoryInfo),
+				Message: fmt.Sprintf("maxmemory limit active: %s, current usage: %s", state.NewMaxmemory, memoryInfo),
 			},
 		}),
 	}, nil

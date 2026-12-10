@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- fix: the "Stop Sentinel" error for Redis Cluster nodes names "Pause write clients" and "Exhaust connections" by their labels
+- fix: check and attack descriptions name the related actions by their labels in double quotes
+- fix: texts quote values and labels with double quotes instead of single quotes
+- fix: "Stop Sentinel" is in the "State" category instead of its own "Availability" category
+- fix: prefill query labels name what the query is filled with, without a leading "By" (e.g. "Prefill query with: Host and database")
+- fix: "Limit maxmemory" names the Redis setting as Redis writes it
 - fix: sentence case for all user-visible labels, following the [wording guide](https://github.com/steadybit/extension-kit/blob/main/docs/wording.md)
 
 ## v1.1.27

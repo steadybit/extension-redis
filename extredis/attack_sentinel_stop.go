@@ -48,14 +48,14 @@ func (a *sentinelStopAttack) Describe() action_kit_api.ActionDescription {
 			TargetType: TargetTypeInstance,
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "By host and port",
+					Label:       "Host and port",
 					Description: new("Find Redis Sentinel by host and port"),
 					Query:       "redis.host=\"\" AND redis.port=\"\"",
 				},
 			}),
 		}),
 		Technology:  new("Redis"),
-		Category:    new("Availability"),
+		Category:    new("State"),
 		Kind:        action_kit_api.Attack,
 		TimeControl: action_kit_api.TimeControlInternal,
 		Parameters: []action_kit_api.ActionParameter{
@@ -117,13 +117,13 @@ func (a *sentinelStopAttack) Start(ctx context.Context, state *SentinelStopState
 	} else {
 		redisMode := info["redis_mode"]
 		if redisMode == "cluster" {
-			return nil, fmt.Errorf("sentinel stop is not applicable to Redis Cluster nodes (redis_mode=cluster). Use Client Pause or Connection Exhaustion to disrupt cluster nodes")
+			return nil, fmt.Errorf("\"Stop Sentinel\" is not applicable to Redis Cluster nodes (redis_mode=cluster). Use \"Pause write clients\" or \"Exhaust connections\" to disrupt cluster nodes")
 		}
 		if redisMode != "sentinel" {
 			log.Warn().Str("redis_mode", redisMode).Msg("Target instance is not running in sentinel mode")
 			messages = append(messages, action_kit_api.Message{
 				Level:   extutil.Ptr(action_kit_api.Warn),
-				Message: fmt.Sprintf("Warning: Target instance reports redis_mode=%q (expected 'sentinel'). Proceeding with DEBUG SLEEP anyway.", redisMode),
+				Message: fmt.Sprintf("Warning: Target instance reports redis_mode=\"%s\" (expected \"sentinel\"). Proceeding with DEBUG SLEEP anyway.", redisMode),
 			})
 		}
 	}

@@ -102,14 +102,14 @@ func (a *connectionExhaustionAttack) Describe() action_kit_api.ActionDescription
 	return action_kit_api.ActionDescription{
 		Id:          "com.steadybit.extension_redis.instance.connection-exhaustion",
 		Label:       "Exhaust connections",
-		Description: "Opens many connections to Redis to exhaust the connection pool and test connection limit handling. Combine with Connection count check to verify your application handles connection pressure gracefully.",
+		Description: "Opens many connections to Redis to exhaust the connection pool and test connection limit handling. Combine with \"Connection count check\" to verify your application handles connection pressure gracefully.",
 		Version:     extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:        new(redisIcon),
 		TargetSelection: new(action_kit_api.TargetSelection{
 			TargetType: TargetTypeInstance,
 			SelectionTemplates: new([]action_kit_api.TargetSelectionTemplate{
 				{
-					Label:       "By host and port",
+					Label:       "Host and port",
 					Description: new("Find Redis instance by host and port"),
 					Query:       "redis.host=\"\" AND redis.port=\"\"",
 				},
