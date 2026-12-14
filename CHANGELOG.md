@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- fix: the "Force cache expiration" error when no keys were modified names the "Max keys" parameter by its label
 - fix: the "Stop Sentinel" error for Redis Cluster nodes names "Pause write clients" and "Exhaust connections" by their labels
 - fix: check and attack descriptions name the related actions by their labels in double quotes
 - fix: texts quote values and labels with double quotes instead of single quotes
