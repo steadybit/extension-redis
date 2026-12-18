@@ -80,7 +80,7 @@ manifest should match snapshot with custom certificates and insecureSkipVerify:
             runAsNonRoot: true
             seccompProfile:
               type: RuntimeDefault
-          serviceAccountName: steadybit-extension-grafana
+          serviceAccountName: steadybit-extension-redis
           volumes:
             - configMap:
                 name: redis-self-signed-ca
@@ -162,7 +162,7 @@ manifest should match snapshot with default values:
             runAsNonRoot: true
             seccompProfile:
               type: RuntimeDefault
-          serviceAccountName: steadybit-extension-grafana
+          serviceAccountName: steadybit-extension-redis
           volumes: null
 manifest should match snapshot with global priority class:
   1: |
@@ -242,7 +242,7 @@ manifest should match snapshot with global priority class:
             runAsNonRoot: true
             seccompProfile:
               type: RuntimeDefault
-          serviceAccountName: steadybit-extension-grafana
+          serviceAccountName: steadybit-extension-redis
           volumes: null
 manifest should match snapshot with priority class:
   1: |
@@ -322,5 +322,5 @@ manifest should match snapshot with priority class:
             runAsNonRoot: true
             seccompProfile:
               type: RuntimeDefault
-          serviceAccountName: steadybit-extension-grafana
+          serviceAccountName: steadybit-extension-redis
           volumes: null
