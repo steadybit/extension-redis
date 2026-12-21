@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.1.29
+
+### Dependency updates
+
+- github.com/steadybit/action-kit/go/action_kit_test v1.4.17 → v1.4.18
+- github.com/steadybit/discovery-kit/go/discovery_kit_api v1.8.0 → v1.9.0
+- golang.org/x/net v0.63.0 → v0.64.0
+- k8s.io/api v0.37.2 → v0.37.3
+- k8s.io/apimachinery v0.37.2 → v0.37.3
+- k8s.io/client-go v0.37.2 → v0.37.3
+- k8s.io/streaming v0.37.2 → v0.37.3
+
 ## v1.1.28
 
 - fix: the "Force cache expiration" error when no keys were modified names the "Max keys" parameter by its label
